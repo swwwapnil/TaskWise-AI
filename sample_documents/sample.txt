@@ -1,0 +1,5 @@
+Company leave requests should be submitted at least 3 working days in advance.
+Refunds are processed within 7 working days after approval.
+Admins are responsible for uploading knowledge documents and assigning tasks.
+Users can search the knowledge base and complete their assigned tasks.
+Task progress is tracked using completed and pending status.

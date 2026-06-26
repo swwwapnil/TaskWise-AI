@@ -1,0 +1,19 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# React
+frontend/node_modules/
+frontend/dist/
+
+# Local generated files
+backend/chroma_db/
+backend/app/uploads/
+
+# Environment files
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
