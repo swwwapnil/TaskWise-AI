@@ -1,7 +1,9 @@
 import os
-import shutil
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import (
+    APIRouter, Depends, File, Form,
+    HTTPException, UploadFile
+)
 from sqlalchemy.orm import Session
 
 from ..auth import get_current_user, require_role
@@ -15,8 +17,7 @@ router = APIRouter(
     tags=["Documents"]
 )
 
-
-UPLOAD_FOLDER = "app/uploads"
+MAX_FILE_SIZE = 16 * 1024
 
 
 @router.post("/upload")
@@ -26,57 +27,83 @@ def upload_document(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_role("Admin"))
 ):
-    # For this project, I am allowing only txt files because AI search reads text directly.
-    if not file.filename.endswith(".txt"):
+    # Validate file type.
+    if not file.filename or not file.filename.lower().endswith(".txt"):
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=400,
             detail="Only .txt files are allowed"
         )
 
-    # Creating upload folder if it does not exist.
-    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+    # Read file directly into memory.
+    content = file.file.read(MAX_FILE_SIZE + 1)
+
+    if len(content) > MAX_FILE_SIZE:
+        raise HTTPException(
+            status_code=413,
+            detail="Maximum file size is 16 KB"
+        )
+
+    try:
+        text_content = content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid text file encoding"
+        )
+
+    if not text_content.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Document cannot be empty"
+        )
 
     safe_filename = os.path.basename(file.filename)
-    file_path = os.path.join(UPLOAD_FOLDER, safe_filename)
 
-    # Saving the uploaded file in the local uploads folder.
-    with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
-
-    # Saving document details in MySQL.
+    # Save document metadata in TiDB.
     document = Document(
         title=title,
-        filename=safe_filename,
-        file_path=file_path,
+        file_name=safe_filename,
+        file_path="qdrant",
         uploaded_by=current_user.id
     )
 
-    db.add(document)
-    db.commit()
-    db.refresh(document)
+    try:
+        db.add(document)
+        db.flush()
 
-    # Reading the file content so it can be added to AI search.
-    with open(file_path, "r", encoding="utf-8") as uploaded_file:
-        text_content = uploaded_file.read()
+        document.file_path = (
+            f"qdrant://documents/{document.id}"
+        )
 
-    # Creating embeddings and storing them in ChromaDB.
-    add_document_to_vector_db(document.id, text_content)
+        # Store embeddings in Qdrant Cloud.
+        add_document_to_vector_db(
+            document.id,
+            text_content
+        )
 
-    # Saving upload activity for basic tracking.
-    activity = ActivityLog(
-        user_id=current_user.id,
-        action=f"Uploaded document '{safe_filename}'"
-    )
+        activity = ActivityLog(
+            user_id=current_user.id,
+            action=f"Uploaded document '{safe_filename}'"
+        )
 
-    db.add(activity)
-    db.commit()
+        db.add(activity)
+        db.commit()
+        db.refresh(document)
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Document processing failed"
+        )
 
     return {
         "message": "Document uploaded successfully",
         "document": {
             "id": document.id,
             "title": document.title,
-            "filename": document.filename,
+            "filename": document.file_name,
             "file_path": document.file_path,
             "uploaded_by": document.uploaded_by
         }
@@ -88,8 +115,9 @@ def get_documents(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    # Showing uploaded documents to logged-in users.
-    documents = db.query(Document).order_by(Document.uploaded_at.desc()).all()
+    documents = db.query(Document).order_by(
+        Document.created_at.desc()
+    ).all()
 
     return {
         "count": len(documents),
@@ -97,10 +125,10 @@ def get_documents(
             {
                 "id": document.id,
                 "title": document.title,
-                "filename": document.filename,
+                "filename": document.file_name,
                 "file_path": document.file_path,
                 "uploaded_by": document.uploaded_by,
-                "uploaded_at": document.uploaded_at
+                "uploaded_at": document.created_at
             }
             for document in documents
         ]

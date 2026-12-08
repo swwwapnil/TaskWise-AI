@@ -1,19 +1,43 @@
 # Python
-backend/venv/
 __pycache__/
 *.pyc
+.venv/
+venv/
 
-# React
-frontend/node_modules/
-frontend/dist/
-
-# Local generated files
-backend/chroma_db/
-backend/app/uploads/
-
-# Environment files
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
-# OS files
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded documents
+uploads/
+
+# Local vector database
+chroma_db/
+
+# Local testing scripts
+check_qdrant.py
+check_db.py
+
+# IDE and operating system
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
+
+# Local database testing scripts
+backend/check_connection.py
+backend/check_qdrant.py

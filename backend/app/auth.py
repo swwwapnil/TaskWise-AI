@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta
 
 from fastapi import Depends, HTTPException, status
@@ -10,7 +11,7 @@ from .database import get_db
 from .models import User
 
 #JWT config. used for creating and validating access tokens..
-SECRET_KEY = "my-super-secret-key"
+SECRET_KEY = os.environ["SECRET_KEY"]
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 

@@ -3,6 +3,8 @@ from passlib.context import CryptContext
 from .database import SessionLocal
 from .models import Role, User
 
+from getpass import getpass
+
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
@@ -36,7 +38,7 @@ def seed_data():
             admin_user = User(
                 name="Admin",
                 email="admin@gmail.com",
-                password=hash_password("admin123"),
+                password=hash_password(getpass("Enter admin password: ")),
                 role_id=admin_role.id
             )
             db.add(admin_user)
@@ -45,7 +47,7 @@ def seed_data():
             normal_user = User(
                 name="User",
                 email="user@gmail.com",
-                password=hash_password("user123"),
+                password=hash_password(getpass("Enter user password: ")),
                 role_id=user_role.id
             )
             db.add(normal_user)

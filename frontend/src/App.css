@@ -490,3 +490,951 @@ input[type="file"] {
     min-height: auto;
   }
 }
+
+/* =====================================
+   TASKWISE AI - INTERACTIVE DEMO
+===================================== */
+
+.demo-dashboard {
+  max-width: 1320px;
+  width: 100%;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Dashboard header */
+
+.demo-dashboard .topbar {
+  margin-bottom: 0;
+  padding: 26px 32px;
+  gap: 20px;
+  border-radius: 20px;
+}
+
+/* Dashboard grid */
+
+.demo-dashboard .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Cards */
+
+.demo-dashboard .card {
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  min-width: 0;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+.demo-dashboard .card:hover {
+  transform: none;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+.demo-dashboard .grid .card,
+.demo-dashboard .grid .card:nth-child(n) {
+  min-height: auto;
+}
+
+.demo-dashboard .card h2 {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.demo-dashboard .card p {
+  line-height: 1.7;
+  margin: 10px 0;
+  color: #475569;
+}
+
+/* Buttons */
+
+.demo-dashboard button {
+  padding: 12px 20px;
+  margin: 8px 12px 8px 0;
+  border-radius: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.demo-dashboard button:hover {
+  transform: translateY(-2px);
+}
+
+.demo-dashboard button:disabled {
+  background: #dbeafe;
+  color: #1d4ed8;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Input fields */
+
+.demo-dashboard input,
+.demo-dashboard textarea,
+.demo-dashboard select {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin: 0 0 20px;
+  font-size: 15px;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+}
+
+.demo-dashboard textarea {
+  min-height: 120px;
+}
+
+.demo-dashboard select:focus,
+.demo-dashboard input:focus,
+.demo-dashboard textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Analytics */
+
+.demo-dashboard .analytics-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.demo-dashboard .analytics-box p {
+  margin: 0;
+  padding: 22px 18px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #1e40af;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.demo-dashboard .analytics-box p:nth-child(2) {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.demo-dashboard .analytics-box p:nth-child(3) {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+
+.demo-dashboard .analytics-box p:nth-child(4) {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+/* Task cards */
+
+.demo-dashboard .task-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.demo-dashboard .task-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+  transition: all 0.2s ease;
+}
+
+.demo-dashboard .task-item:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+}
+
+.demo-dashboard .task-item h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.demo-dashboard .task-item p {
+  margin: 0;
+}
+
+.demo-dashboard .task-item button {
+  width: 100%;
+  margin: auto 0 0;
+}
+
+.demo-dashboard .status-pill {
+  margin: 8px 0;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* GitHub link */
+
+.demo-dashboard a {
+  display: inline-block;
+  margin-top: 16px;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.demo-dashboard a:hover {
+  text-decoration: underline;
+}
+
+/* Keyboard accessibility */
+
+.demo-dashboard button:focus-visible,
+.demo-dashboard a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Tablet responsive layout */
+
+@media (max-width: 1000px) {
+  .demo-dashboard .task-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 768px) {
+  .demo-dashboard {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+
+  .demo-dashboard .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .demo-dashboard .task-list {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-dashboard .card {
+    padding: 22px;
+  }
+
+  .demo-dashboard .topbar {
+    padding: 22px;
+  }
+
+  .demo-dashboard .topbar h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .demo-dashboard .analytics-box {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-dashboard button {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-dashboard *,
+  .demo-dashboard *::before,
+  .demo-dashboard *::after {
+    transition: none !important;
+  }
+
+  .demo-dashboard button:hover {
+    transform: none;
+  }
+}
+
+/* =====================================
+   FULL SCREEN & RESPONSIVE DEMO
+===================================== */
+
+.demo-dashboard {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 32px;
+  gap: 28px;
+}
+
+/* Full-width sections */
+
+.demo-dashboard > .topbar,
+.demo-dashboard > .card,
+.demo-dashboard > .grid {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Responsive dashboard grid */
+
+.demo-dashboard .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.demo-dashboard .wide {
+  grid-column: 1 / -1;
+}
+
+/* Responsive task cards */
+
+.demo-dashboard .task-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.demo-dashboard .card,
+.demo-dashboard .task-item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive buttons and fields */
+
+.demo-dashboard button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.demo-dashboard input,
+.demo-dashboard textarea,
+.demo-dashboard select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Large desktop and ultrawide screens */
+
+@media (min-width: 1600px) {
+  .demo-dashboard {
+    padding: 40px 48px;
+    gap: 32px;
+  }
+
+  .demo-dashboard .grid {
+    gap: 32px;
+  }
+
+  .demo-dashboard .card {
+    padding: 36px;
+  }
+}
+
+/* Tablets */
+
+@media (max-width: 1023px) {
+  .demo-dashboard {
+    padding: 24px;
+    gap: 22px;
+  }
+
+  .demo-dashboard .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .demo-dashboard .task-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .demo-dashboard .card {
+    padding: 24px;
+  }
+}
+
+/* Small tablets and mobile phones */
+
+@media (max-width: 767px) {
+  .demo-dashboard {
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .demo-dashboard .grid,
+  .demo-dashboard .task-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .demo-dashboard .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    gap: 16px;
+  }
+
+  .demo-dashboard .topbar h1 {
+    font-size: 28px;
+  }
+
+  .demo-dashboard .card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .demo-dashboard .card h2 {
+    font-size: 21px;
+  }
+
+  .demo-dashboard button {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  .demo-dashboard input,
+  .demo-dashboard textarea,
+  .demo-dashboard select {
+    font-size: 16px;
+  }
+
+  .demo-dashboard .analytics-box {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* Small mobile phones */
+
+@media (max-width: 480px) {
+  .demo-dashboard {
+    padding: 12px;
+  }
+
+  .demo-dashboard .analytics-box {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-dashboard .card {
+    padding: 16px;
+  }
+
+  .demo-dashboard .topbar h1 {
+    font-size: 26px;
+  }
+}
+
+/* =====================================
+   DEMO AI KNOWLEDGE SEARCH
+===================================== */
+
+.demo-search form {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.demo-dashboard .demo-search form input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.demo-dashboard .demo-search form button {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.demo-search h4 {
+  margin: 28px 0 16px;
+  color: #334155;
+  font-size: 16px;
+}
+
+/* Suggested questions */
+
+.demo-search .suggested-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.demo-dashboard .suggested-questions button {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  margin: 0;
+  font-weight: 500;
+  border-radius: 10px;
+}
+
+.demo-dashboard .suggested-questions button:hover {
+  background: #dbeafe;
+}
+
+/* Search loading indicator */
+
+.demo-search-loading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 20px;
+  margin-top: 24px;
+  border-radius: 12px;
+}
+
+.demo-spinner {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 3px solid #bfdbfe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: demo-spin 0.8s linear infinite;
+}
+
+@keyframes demo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error messages */
+
+.demo-dashboard .demo-search-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 16px;
+  margin-top: 20px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+}
+
+/* Search results */
+
+.demo-search .result-item {
+  margin-top: 16px;
+  padding: 24px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border-left: 4px solid #2563eb;
+  box-shadow: none;
+}
+
+.demo-search .result-item strong {
+  display: block;
+  color: #1d4ed8;
+  margin-bottom: 12px;
+}
+
+.demo-search .result-item p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.demo-search small {
+  display: block;
+  color: #64748b;
+  margin-top: 24px;
+  line-height: 1.7;
+}
+
+/* Disabled buttons */
+
+.demo-search button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+/* Mobile and tablet compatibility */
+
+@media (max-width: 767px) {
+  .demo-search form {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .demo-dashboard .demo-search form button,
+  .demo-dashboard .suggested-questions button {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .demo-search .suggested-questions {
+    gap: 10px;
+  }
+
+  .demo-search .result-item {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-spinner {
+    animation: none;
+  }
+}
+/* =====================================
+   DEMO DOCUMENT MANAGEMENT
+===================================== */
+
+.demo-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px;
+  margin: 24px 0;
+  background: #f8fafc;
+  border: 2px dashed #93c5fd;
+  border-radius: 16px;
+  transition: background 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.demo-upload-area:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.demo-dashboard .demo-upload-area input {
+  margin: 0;
+  width: 100%;
+  background: #ffffff;
+}
+
+.demo-upload-area small {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.demo-upload-area input::file-selector-button {
+  padding: 10px 16px;
+  margin-right: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Selected file */
+
+.selected-file-info {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+/* Uploaded documents */
+
+.demo-document-list {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.demo-document {
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.demo-document:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+}
+
+.demo-document h3 {
+  margin: 0 0 12px;
+  color: #1e40af;
+  font-size: 18px;
+}
+
+/* Document preview */
+
+.demo-document details {
+  margin: 20px 0;
+}
+
+.demo-document summary {
+  cursor: pointer;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.demo-document pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #ffffff;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  line-height: 1.7;
+  font-size: 14px;
+  color: #334155;
+  font-family: inherit;
+}
+
+/* Remove document */
+
+.demo-dashboard .demo-remove-btn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  box-shadow: none;
+}
+
+.demo-dashboard .demo-remove-btn:hover {
+  background: #fee2e2;
+}
+
+/* Upload success */
+
+.demo-dashboard .demo-upload-success {
+  padding: 16px;
+  margin: 20px 0;
+  background: #ecfdf5;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Upload error */
+
+.demo-dashboard .demo-search-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 16px;
+  margin: 20px 0;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+}
+
+/* Empty documents */
+
+.demo-empty-documents {
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 20px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.demo-empty-documents small {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* Demo information note */
+
+.demo-upload-note {
+  display: block;
+  background: #eff6ff;
+  color: #475569;
+  padding: 18px;
+  border-radius: 10px;
+  line-height: 1.7;
+  border: 1px solid #dbeafe;
+}
+
+
+/* =====================================
+   PROJECT PROGRESS BAR
+===================================== */
+
+.demo-progress-section {
+  margin-top: 30px;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.demo-progress-section h4 {
+  margin: 0 0 18px;
+  color: #334155;
+}
+
+.demo-progress-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.demo-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #16a34a
+  );
+  transition: width 0.4s ease;
+}
+
+.demo-progress-section p {
+  font-size: 14px;
+  color: #64748b;
+}
+
+
+/* =====================================
+   TECHNOLOGY STACK
+===================================== */
+
+.demo-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+.demo-tech-stack span {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.demo-tech-stack span:hover {
+  background: #dbeafe;
+}
+
+
+/* =====================================
+   RESPONSIVE DOCUMENT MANAGEMENT
+===================================== */
+
+@media (max-width: 1023px) {
+
+  .demo-document-list {
+    gap: 16px;
+  }
+
+  .demo-upload-area {
+    padding: 24px;
+  }
+
+}
+
+@media (max-width: 767px) {
+
+  .demo-upload-area {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .demo-document-list {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-document {
+    padding: 18px;
+  }
+
+  .demo-upload-area button,
+  .demo-document button {
+    width: 100%;
+    margin: 0;
+  }
+
+  .demo-progress-section {
+    padding: 18px;
+  }
+
+  .demo-tech-stack {
+    gap: 8px;
+  }
+
+  .demo-tech-stack span {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .demo-upload-area {
+    padding: 14px;
+  }
+
+  .demo-document {
+    padding: 14px;
+  }
+
+  .demo-upload-area input::file-selector-button {
+    padding: 8px 10px;
+    margin-right: 6px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .demo-progress-fill,
+  .demo-upload-area,
+  .demo-document,
+  .demo-tech-stack span {
+    transition: none;
+  }
+
+}
